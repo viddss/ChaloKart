@@ -7,7 +7,6 @@ import '../global/global.dart';
 import '../utils/app_colors.dart';
 import '../services/auth_service.dart';
 import '../utils/message_utils.dart';
-import 'car_info_screen.dart';
 import 'main_screen.dart';
 import 'sign_in_screen.dart';
 import 'dart:async';
@@ -107,7 +106,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
     if (!RegExp(r'^[6-9]\d{9}$').hasMatch(mobileNumber)) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('Please enter a valid 10-digit mobile number starting with 6-9'),
+          content: Text(
+            'Please enter a valid 10-digit mobile number starting with 6-9',
+          ),
           backgroundColor: Colors.red,
         ),
       );
@@ -145,24 +146,32 @@ class _SignUpScreenState extends State<SignUpScreen> {
               _otpSent = false;
               _showMobileOtpStep = false;
             });
-            scaffoldContext.showSnackBar(const SnackBar(
-              content: Text('Mobile OTP has expired. Please request a new one.'),
-              backgroundColor: Colors.red,
-            ));
+            scaffoldContext.showSnackBar(
+              const SnackBar(
+                content: Text(
+                  'Mobile OTP has expired. Please request a new one.',
+                ),
+                backgroundColor: Colors.red,
+              ),
+            );
           }
         });
       } else {
-        scaffoldContext.showSnackBar(SnackBar(
-          content: Text(result['message'] ?? 'Failed to send OTP'),
-          backgroundColor: Colors.red,
-        ));
+        scaffoldContext.showSnackBar(
+          SnackBar(
+            content: Text(result['message'] ?? 'Failed to send OTP'),
+            backgroundColor: Colors.red,
+          ),
+        );
       }
     } catch (e) {
       if (!mounted) return;
-      scaffoldContext.showSnackBar(SnackBar(
-        content: Text('Error sending OTP: $e'),
-        backgroundColor: Colors.red,
-      ));
+      scaffoldContext.showSnackBar(
+        SnackBar(
+          content: Text('Error sending OTP: $e'),
+          backgroundColor: Colors.red,
+        ),
+      );
     } finally {
       if (mounted) {
         setState(() => _isSendingOtp = false);
@@ -171,7 +180,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
   }
 
   Future<void> _verifyMobileOtp() async {
-    if (!_showMobileOtpStep || _isVerifying || _mobileOtpController.text.length != 6) {
+    if (!_showMobileOtpStep ||
+        _isVerifying ||
+        _mobileOtpController.text.length != 6) {
       return;
     }
 
@@ -197,27 +208,31 @@ class _SignUpScreenState extends State<SignUpScreen> {
           _mobileResendTimer?.cancel();
         });
 
-        scaffoldContext.showSnackBar(const SnackBar(
-          backgroundColor: Colors.green,
-          content: Text('Mobile number verified successfully'),
-        ));
+        scaffoldContext.showSnackBar(
+          const SnackBar(
+            backgroundColor: Colors.green,
+            content: Text('Mobile number verified successfully'),
+          ),
+        );
       } else {
         // Safe access to error message
-        final errorMessage = result['message'] as String? ?? 'Failed to verify OTP';
+        final errorMessage =
+            result['message'] as String? ?? 'Failed to verify OTP';
 
-        scaffoldContext.showSnackBar(SnackBar(
-          content: Text(errorMessage),
-          backgroundColor: Colors.red,
-        ));
+        scaffoldContext.showSnackBar(
+          SnackBar(content: Text(errorMessage), backgroundColor: Colors.red),
+        );
       }
     } catch (e) {
       if (mounted) {
         AppLogger.error('Error in _verifyMobileOtp', e);
 
-        scaffoldContext.showSnackBar(SnackBar(
-          content: Text('Verification error: ${e.toString()}'),
-          backgroundColor: Colors.red,
-        ));
+        scaffoldContext.showSnackBar(
+          SnackBar(
+            content: Text('Verification error: ${e.toString()}'),
+            backgroundColor: Colors.red,
+          ),
+        );
       }
     } finally {
       if (mounted) {
@@ -248,28 +263,34 @@ class _SignUpScreenState extends State<SignUpScreen> {
           _isResendingOtp = false;
         });
         _startMobileResendTimer();
-        scaffoldContext.showSnackBar(const SnackBar(
-          backgroundColor: Colors.green,
-          content: Text('Mobile OTP resent successfully'),
-        ));
+        scaffoldContext.showSnackBar(
+          const SnackBar(
+            backgroundColor: Colors.green,
+            content: Text('Mobile OTP resent successfully'),
+          ),
+        );
       } else {
         setState(() {
           _isResendingOtp = false;
         });
-        scaffoldContext.showSnackBar(SnackBar(
-          content: Text(result['message']),
-          backgroundColor: Colors.red,
-        ));
+        scaffoldContext.showSnackBar(
+          SnackBar(
+            content: Text(result['message']),
+            backgroundColor: Colors.red,
+          ),
+        );
       }
     } catch (e) {
       if (!mounted) return;
       setState(() {
         _isResendingOtp = false;
       });
-      scaffoldContext.showSnackBar(SnackBar(
-        content: Text('Error resending OTP: $e'),
-        backgroundColor: Colors.red,
-      ));
+      scaffoldContext.showSnackBar(
+        SnackBar(
+          content: Text('Error resending OTP: $e'),
+          backgroundColor: Colors.red,
+        ),
+      );
     }
   }
 
@@ -283,28 +304,36 @@ class _SignUpScreenState extends State<SignUpScreen> {
     final scaffoldContext = ScaffoldMessenger.of(context);
 
     try {
-      final result = await _authService.resendVerification(_emailController.text);
+      final result = await _authService.resendVerification(
+        _emailController.text,
+      );
 
       if (!mounted) return;
 
       if (result['success']) {
         _startEmailResendTimer();
-        scaffoldContext.showSnackBar(const SnackBar(
-          backgroundColor: Colors.green,
-          content: Text('Email verification OTP resent successfully'),
-        ));
+        scaffoldContext.showSnackBar(
+          const SnackBar(
+            backgroundColor: Colors.green,
+            content: Text('Email verification OTP resent successfully'),
+          ),
+        );
       } else {
-        scaffoldContext.showSnackBar(SnackBar(
-          content: Text(result['message'] ?? 'Failed to resend verification'),
-          backgroundColor: Colors.red,
-        ));
+        scaffoldContext.showSnackBar(
+          SnackBar(
+            content: Text(result['message'] ?? 'Failed to resend verification'),
+            backgroundColor: Colors.red,
+          ),
+        );
       }
     } catch (e) {
       if (!mounted) return;
-      scaffoldContext.showSnackBar(SnackBar(
-        content: Text('Error resending verification: $e'),
-        backgroundColor: Colors.red,
-      ));
+      scaffoldContext.showSnackBar(
+        SnackBar(
+          content: Text('Error resending verification: $e'),
+          backgroundColor: Colors.red,
+        ),
+      );
     } finally {
       if (mounted) {
         setState(() {
@@ -319,18 +348,22 @@ class _SignUpScreenState extends State<SignUpScreen> {
       final scaffoldContext = ScaffoldMessenger.of(context);
 
       if (!_isMobileVerified) {
-        scaffoldContext.showSnackBar(const SnackBar(
-          content: Text('Please verify your mobile number first'),
-          backgroundColor: Colors.red,
-        ));
+        scaffoldContext.showSnackBar(
+          const SnackBar(
+            content: Text('Please verify your mobile number first'),
+            backgroundColor: Colors.red,
+          ),
+        );
         return;
       }
 
       if (_passwordController.text != _confirmPasswordController.text) {
-        scaffoldContext.showSnackBar(const SnackBar(
-          content: Text('Passwords do not match'),
-          backgroundColor: Colors.red,
-        ));
+        scaffoldContext.showSnackBar(
+          const SnackBar(
+            content: Text('Passwords do not match'),
+            backgroundColor: Colors.red,
+          ),
+        );
         return;
       }
 
@@ -343,35 +376,45 @@ class _SignUpScreenState extends State<SignUpScreen> {
       try {
         AppLogger.info('Creating user account with Firebase');
         if (!mounted) return;
-        await firebaseAuth.createUserWithEmailAndPassword(
-            email: _emailController.text.trim(),
-            password: _passwordController.text.trim()
-        ).then((auth) async{
-          currentUser=auth.user;
-          if(currentUser!=null){
-            Map userMap={
+        await firebaseAuth
+            .createUserWithEmailAndPassword(
+          email: _emailController.text.trim(),
+          password: _passwordController.text.trim(),
+        )
+            .then((auth) async {
+          currentUser = auth.user;
+          if (currentUser != null) {
+            Map userMap = {
               "id": currentUser!.uid,
-              "name":_nameController.text.trim(),
-              "email":_emailController.text.trim(),
-              "phone":_mobileController.text.trim(),
-              "earnings":"0",
-              "total_rides":"0",
-              "ratings":"0",
+              "name": _nameController.text.trim(),
+              "email": _emailController.text.trim(),
+              "phone": _mobileController.text.trim(),
+              "wallet_amount": "0",
             };
 
-            DatabaseReference userRef =FirebaseDatabase.instance.ref().child("drivers");
+            DatabaseReference userRef = FirebaseDatabase.instance
+                .ref()
+                .child("users");
             userRef.child(currentUser!.uid).set(userMap);
           }
-          scaffoldContext.showSnackBar(const SnackBar(
+          scaffoldContext.showSnackBar(
+            const SnackBar(
               backgroundColor: Colors.green,
-              content: Text('Account created successfully')
-          ));
-          Navigator.push(context, MaterialPageRoute(builder: (c)=>CarInfoScreen()));
-        }).catchError((errorMessage){
-          scaffoldContext.showSnackBar( SnackBar(
+              content: Text('Account created successfully'),
+            ),
+          );
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (c) => SignInScreen()),
+          );
+        })
+            .catchError((errorMessage) {
+          scaffoldContext.showSnackBar(
+            SnackBar(
               backgroundColor: Colors.green,
-              content: Text('Error occurred: $errorMessage')
-          ));
+              content: Text('Error occurred: $errorMessage'),
+            ),
+          );
         });
       } on FirebaseAuthException catch (e) {
         String errorMessage;
@@ -389,20 +432,22 @@ class _SignUpScreenState extends State<SignUpScreen> {
             errorMessage = 'Email/password accounts are not enabled.';
             break;
           default:
-            errorMessage = e.message ?? 'An error occurred during registration.';
+            errorMessage =
+                e.message ?? 'An error occurred during registration.';
         }
 
         AppLogger.error('FirebaseAuthException during signup', e);
-        scaffoldContext.showSnackBar(SnackBar(
-          content: Text(errorMessage),
-          backgroundColor: Colors.red,
-        ));
+        scaffoldContext.showSnackBar(
+          SnackBar(content: Text(errorMessage), backgroundColor: Colors.red),
+        );
       } catch (e) {
         AppLogger.error('Error during signup', e);
-        scaffoldContext.showSnackBar(SnackBar(
-          content: Text('Error creating account: ${e.toString()}'),
-          backgroundColor: Colors.red,
-        ));
+        scaffoldContext.showSnackBar(
+          SnackBar(
+            content: Text('Error creating account: ${e.toString()}'),
+            backgroundColor: Colors.red,
+          ),
+        );
       } finally {
         if (mounted) {
           setState(() {
@@ -416,6 +461,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.transparent,
       body: SafeArea(
         child: SingleChildScrollView(
           child: Padding(
@@ -480,7 +526,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                             ),
                             focusedBorder: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(8),
-                              borderSide: const BorderSide(color: AppColors.primaryColor),
+                              borderSide: const BorderSide(
+                                color: AppColors.primaryColor,
+                              ),
                             ),
                           ),
                           validator: (value) {
@@ -509,25 +557,34 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                     fontWeight: FontWeight.w600,
                                     fontSize: 15,
                                   ),
-                                  floatingLabelBehavior: FloatingLabelBehavior.never,
+                                  floatingLabelBehavior:
+                                  FloatingLabelBehavior.never,
                                   border: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(8),
-                                    borderSide: BorderSide(color: Colors.grey[400]!),
+                                    borderSide: BorderSide(
+                                      color: Colors.grey[400]!,
+                                    ),
                                   ),
                                   enabledBorder: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(8),
-                                    borderSide: BorderSide(color: Colors.grey[400]!),
+                                    borderSide: BorderSide(
+                                      color: Colors.grey[400]!,
+                                    ),
                                   ),
                                   focusedBorder: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(8),
-                                    borderSide: const BorderSide(color: AppColors.primaryColor),
+                                    borderSide: const BorderSide(
+                                      color: AppColors.primaryColor,
+                                    ),
                                   ),
                                 ),
                                 validator: (value) {
                                   if (value == null || value.isEmpty) {
                                     return 'Please enter your mobile number';
                                   }
-                                  if (!RegExp(r'^[6-9]\d{9}$').hasMatch(value)) {
+                                  if (!RegExp(
+                                    r'^[6-9]\d{9}$',
+                                  ).hasMatch(value)) {
                                     return 'Enter valid number starting with 6-9';
                                   }
                                   return null;
@@ -537,10 +594,15 @@ class _SignUpScreenState extends State<SignUpScreen> {
                             const SizedBox(width: 8),
                             AnimatedSwitcher(
                               duration: const Duration(milliseconds: 400),
-                              reverseDuration: const Duration(milliseconds: 200),
+                              reverseDuration: const Duration(
+                                milliseconds: 200,
+                              ),
                               switchInCurve: Curves.easeOutCubic,
                               switchOutCurve: Curves.easeInCubic,
-                              transitionBuilder: (Widget child, Animation<double> animation) {
+                              transitionBuilder: (
+                                  Widget child,
+                                  Animation<double> animation,
+                                  ) {
                                 return FadeTransition(
                                   opacity: CurvedAnimation(
                                     parent: animation,
@@ -552,32 +614,57 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                   ),
                                 );
                               },
-                              child: !_otpSent
+                              child:
+                              !_otpSent
                                   ? ElevatedButton(
                                 key: const ValueKey('send_otp'),
-                                onPressed: _isSendingOtp ? null : _sendMobileOtp,
+                                onPressed:
+                                _isSendingOtp
+                                    ? null
+                                    : _sendMobileOtp,
                                 style: ElevatedButton.styleFrom(
-                                  backgroundColor: AppColors.primaryColor,
-                                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+                                  backgroundColor:
+                                  AppColors.primaryColor,
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 16,
+                                    vertical: 16,
+                                  ),
                                 ),
-                                child: Text(_isSendingOtp ? 'Sending...' : 'Send OTP'),
+                                child: Text(
+                                  _isSendingOtp
+                                      ? 'Sending...'
+                                      : 'Send OTP',
+                                ),
                               )
                                   : Container(
                                 key: const ValueKey('otp_sent'),
-                                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 16,
+                                  vertical: 8,
+                                ),
                                 decoration: BoxDecoration(
                                   color: Colors.green.withAlpha(25),
-                                  borderRadius: BorderRadius.circular(4),
-                                  border: Border.all(color: Colors.green),
+                                  borderRadius: BorderRadius.circular(
+                                    4,
+                                  ),
+                                  border: Border.all(
+                                    color: Colors.green,
+                                  ),
                                 ),
                                 child: const Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
-                                    Icon(Icons.check_circle, color: Colors.green, size: 16),
+                                    Icon(
+                                      Icons.check_circle,
+                                      color: Colors.green,
+                                      size: 16,
+                                    ),
                                     SizedBox(width: 4),
                                     Text(
                                       'OTP Sent',
-                                      style: TextStyle(color: Colors.green),
+                                      style: TextStyle(
+                                        color: Colors.green,
+                                      ),
                                     ),
                                   ],
                                 ),
@@ -590,7 +677,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           reverseDuration: const Duration(milliseconds: 200),
                           curve: Curves.easeInOutCubic,
                           alignment: Alignment.topCenter,
-                          child: _showMobileOtpStep ? Column(
+                          child:
+                          _showMobileOtpStep
+                              ? Column(
                             children: [
                               const SizedBox(height: 16),
                               Row(
@@ -598,9 +687,13 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                   Expanded(
                                     child: TextFormField(
                                       controller: _mobileOtpController,
-                                      keyboardType: TextInputType.number,
+                                      keyboardType:
+                                      TextInputType.number,
                                       maxLength: 6,
-                                      enabled: _otpSent && !_isMobileVerified && !_isVerifying,
+                                      enabled:
+                                      _otpSent &&
+                                          !_isMobileVerified &&
+                                          !_isVerifying,
                                       style: const TextStyle(
                                         fontFamily: 'AlbertSans',
                                         fontSize: 15,
@@ -609,25 +702,46 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                         labelText: 'Enter OTP',
                                         labelStyle: const TextStyle(
                                           fontFamily: 'AlbertSans',
-                                          color: Color.fromARGB(255, 105, 101, 101),
+                                          color: Color.fromARGB(
+                                            255,
+                                            105,
+                                            101,
+                                            101,
+                                          ),
                                           fontWeight: FontWeight.w600,
                                           fontSize: 15,
                                         ),
                                         counterText: '',
-                                        floatingLabelBehavior: FloatingLabelBehavior.never,
+                                        floatingLabelBehavior:
+                                        FloatingLabelBehavior.never,
                                         border: OutlineInputBorder(
-                                          borderRadius: BorderRadius.circular(8),
-                                          borderSide: BorderSide(color: Colors.grey[400]!),
+                                          borderRadius:
+                                          BorderRadius.circular(8),
+                                          borderSide: BorderSide(
+                                            color: Colors.grey[400]!,
+                                          ),
                                         ),
-                                        enabledBorder: OutlineInputBorder(
-                                          borderRadius: BorderRadius.circular(8),
-                                          borderSide: BorderSide(color: Colors.grey[400]!),
+                                        enabledBorder:
+                                        OutlineInputBorder(
+                                          borderRadius:
+                                          BorderRadius.circular(
+                                            8,
+                                          ),
+                                          borderSide: BorderSide(
+                                            color:
+                                            Colors.grey[400]!,
+                                          ),
                                         ),
                                         focusedBorder: OutlineInputBorder(
-                                          borderRadius: BorderRadius.circular(8),
-                                          borderSide: const BorderSide(color: AppColors.primaryColor),
+                                          borderRadius:
+                                          BorderRadius.circular(8),
+                                          borderSide: const BorderSide(
+                                            color:
+                                            AppColors.primaryColor,
+                                          ),
                                         ),
-                                        suffixIcon: _isMobileVerified
+                                        suffixIcon:
+                                        _isMobileVerified
                                             ? const Icon(
                                           Icons.check_circle,
                                           color: Colors.green,
@@ -635,8 +749,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                             : null,
                                       ),
                                       validator: (value) {
-                                        if (_showMobileOtpStep && !_isMobileVerified) {
-                                          if (value == null || value.isEmpty) {
+                                        if (_showMobileOtpStep &&
+                                            !_isMobileVerified) {
+                                          if (value == null ||
+                                              value.isEmpty) {
                                             return 'Please enter the OTP';
                                           }
                                           if (value.length != 6) {
@@ -650,20 +766,38 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                   const SizedBox(width: 8),
                                   if (!_isMobileVerified)
                                     ElevatedButton(
-                                      onPressed: (_otpSent && !_isVerifying && _mobileOtpController.text.length == 6)
+                                      onPressed:
+                                      (_otpSent &&
+                                          !_isVerifying &&
+                                          _mobileOtpController
+                                              .text
+                                              .length ==
+                                              6)
                                           ? _verifyMobileOtp
                                           : null,
                                       style: ElevatedButton.styleFrom(
-                                        backgroundColor: AppColors.primaryColor,
-                                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+                                        backgroundColor:
+                                        AppColors.primaryColor,
+                                        padding:
+                                        const EdgeInsets.symmetric(
+                                          horizontal: 16,
+                                          vertical: 16,
+                                        ),
                                       ),
-                                      child: Text(_isVerifying ? 'Verifying...' : 'Verify OTP'),
+                                      child: Text(
+                                        _isVerifying
+                                            ? 'Verifying...'
+                                            : 'Verify OTP',
+                                      ),
                                     ),
                                 ],
                               ),
-                              if (!_isMobileVerified && _mobileResendCountdown > 0)
+                              if (!_isMobileVerified &&
+                                  _mobileResendCountdown > 0)
                                 Padding(
-                                  padding: const EdgeInsets.only(top: 8),
+                                  padding: const EdgeInsets.only(
+                                    top: 8,
+                                  ),
                                   child: Text(
                                     'Resend OTP in $_mobileResendCountdown seconds',
                                     style: const TextStyle(
@@ -672,18 +806,25 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                     ),
                                   ),
                                 ),
-                              if (!_isMobileVerified && _mobileResendCountdown == 0)
+                              if (!_isMobileVerified &&
+                                  _mobileResendCountdown == 0)
                                 TextButton(
-                                  onPressed: _isResendingOtp ? null : _resendMobileOtp,
+                                  onPressed:
+                                  _isResendingOtp
+                                      ? null
+                                      : _resendMobileOtp,
                                   child: Text(
-                                    _isResendingOtp ? 'Resending...' : 'Resend OTP',
+                                    _isResendingOtp
+                                        ? 'Resending...'
+                                        : 'Resend OTP',
                                     style: const TextStyle(
                                       fontFamily: 'AlbertSans',
                                     ),
                                   ),
                                 ),
                             ],
-                          ) : Container(),
+                          )
+                              : Container(),
                         ),
                         const SizedBox(height: 16),
                         TextFormField(
@@ -698,7 +839,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                             labelStyle: const TextStyle(
                               fontFamily: 'AlbertSans',
                               color: Color.fromARGB(255, 105, 101, 101),
-                              fontWeight: FontWeight.w600,
+                              fontWeight: FontWeight.w500,
                               fontSize: 15,
                             ),
                             floatingLabelBehavior: FloatingLabelBehavior.never,
@@ -712,7 +853,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                             ),
                             focusedBorder: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(8),
-                              borderSide: const BorderSide(color: AppColors.primaryColor),
+                              borderSide: const BorderSide(
+                                color: AppColors.primaryColor,
+                              ),
                             ),
                           ),
                           validator: (value) {
@@ -736,7 +879,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           decoration: InputDecoration(
                             labelText: 'Password*',
                             labelStyle: const TextStyle(
-                              fontWeight: FontWeight.w600,
+                              fontWeight: FontWeight.w500,
                               fontFamily: 'AlbertSans',
                               color: Color.fromARGB(255, 105, 101, 101),
                               fontSize: 15,
@@ -752,11 +895,15 @@ class _SignUpScreenState extends State<SignUpScreen> {
                             ),
                             focusedBorder: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(8),
-                              borderSide: const BorderSide(color: AppColors.primaryColor),
+                              borderSide: const BorderSide(
+                                color: AppColors.primaryColor,
+                              ),
                             ),
                             suffixIcon: IconButton(
                               icon: Icon(
-                                _showPassword ? Icons.visibility_off : Icons.visibility,
+                                _showPassword
+                                    ? Icons.visibility_off
+                                    : Icons.visibility,
                                 color: Colors.grey[600],
                               ),
                               onPressed: () {
@@ -787,7 +934,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           decoration: InputDecoration(
                             labelText: 'Confirm Password*',
                             labelStyle: const TextStyle(
-                              fontWeight: FontWeight.w600,
+                              fontWeight: FontWeight.w500,
                               fontFamily: 'AlbertSans',
                               color: Color.fromARGB(255, 105, 101, 101),
                               fontSize: 15,
@@ -803,11 +950,15 @@ class _SignUpScreenState extends State<SignUpScreen> {
                             ),
                             focusedBorder: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(8),
-                              borderSide: const BorderSide(color: AppColors.primaryColor),
+                              borderSide: const BorderSide(
+                                color: AppColors.primaryColor,
+                              ),
                             ),
                             suffixIcon: IconButton(
                               icon: Icon(
-                                _showConfirmPassword ? Icons.visibility_off : Icons.visibility,
+                                _showConfirmPassword
+                                    ? Icons.visibility_off
+                                    : Icons.visibility,
                                 color: Colors.grey[600],
                               ),
                               onPressed: () {
@@ -837,13 +988,17 @@ class _SignUpScreenState extends State<SignUpScreen> {
                               ),
                               elevation: 0,
                             ),
-                            child: _isLoading
+                            child:
+                            _isLoading
                                 ? const SizedBox(
                               height: 20,
                               width: 20,
                               child: CircularProgressIndicator(
                                 strokeWidth: 2,
-                                valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                                valueColor:
+                                AlwaysStoppedAnimation<Color>(
+                                  Colors.white,
+                                ),
                               ),
                             )
                                 : const Text(
@@ -871,7 +1026,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                         color: Color.fromARGB(255, 59, 59, 57),
                         fontSize: 15,
                         fontFamily: 'AlbertSans',
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w500,
                       ),
                     ),
                     TextButton(
@@ -879,12 +1034,22 @@ class _SignUpScreenState extends State<SignUpScreen> {
                         Navigator.pushReplacement(
                           context,
                           PageRouteBuilder(
-                            pageBuilder: (context, animation, secondaryAnimation) => const SignInScreen(),
-                            transitionsBuilder: (context, animation, secondaryAnimation, child) {
+                            pageBuilder:
+                                (context, animation, secondaryAnimation) =>
+                            const SignInScreen(),
+                            transitionsBuilder: (
+                                context,
+                                animation,
+                                secondaryAnimation,
+                                child,
+                                ) {
                               const begin = Offset(-1.0, 0.0);
                               const end = Offset.zero;
                               const curve = Curves.easeInOutCubic;
-                              var tween = Tween(begin: begin, end: end).chain(CurveTween(curve: curve));
+                              var tween = Tween(
+                                begin: begin,
+                                end: end,
+                              ).chain(CurveTween(curve: curve));
                               var offsetAnimation = animation.drive(tween);
                               return SlideTransition(
                                 position: offsetAnimation,
@@ -896,8 +1061,12 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                 ),
                               );
                             },
-                            transitionDuration: const Duration(milliseconds: 400),
-                            reverseTransitionDuration: const Duration(milliseconds: 400),
+                            transitionDuration: const Duration(
+                              milliseconds: 400,
+                            ),
+                            reverseTransitionDuration: const Duration(
+                              milliseconds: 400,
+                            ),
                           ),
                         );
                       },

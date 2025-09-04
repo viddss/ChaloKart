@@ -1,6 +1,6 @@
 {
-    "name": "chalo_kart_driver",
-    "short_name": "chalo_kart_driver",
+    "name": "chalo_kart_user",
+    "short_name": "chalo_kart_user",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

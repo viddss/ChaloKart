@@ -1,10 +1,11 @@
-import 'dart:async';
+import 'sign_in_screen.dart';
 import 'package:flutter/material.dart';
-import 'package:chalo_kart_driver/global/global.dart';
-import 'package:chalo_kart_driver/screens/sign_in_screen.dart';
-import 'package:chalo_kart_driver/tab_pages/home_tab.dart';
-
+import 'dart:async';
+import '../Assistance/assistance_methods.dart';
+import '../global/global.dart';
+import '../utils/logger.dart';
 import 'main_screen.dart';
+import '../utils/app_colors.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -15,14 +16,20 @@ class SplashScreen extends StatefulWidget {
 
 class _SplashScreenState extends State<SplashScreen> {
   startTimer() {
-    Timer(const Duration(seconds: 3), () async {
+    Timer(Duration(seconds: 3), () async {
       if (firebaseAuth.currentUser != null) {
+        firebaseAuth.currentUser != null
+            ? AssistantMethods.readCurrentOnlineUserInfo()
+            : null;
         Navigator.push(
-            context, MaterialPageRoute(builder: (c) => const MainScreen()));
+          context,
+          MaterialPageRoute(builder: (c) => MainScreen()),
+        );
       } else {
-        // Navigate to login/welcome screen if not logged in
         Navigator.push(
-            context, MaterialPageRoute(builder: (c) => const SignInScreen()));
+          context,
+          MaterialPageRoute(builder: (c) => SignInScreen()),
+        );
       }
     });
   }
@@ -33,6 +40,42 @@ class _SplashScreenState extends State<SplashScreen> {
     startTimer();
   }
 
+  // Future<void> _initializeApp() async {
+  //   // Short delay to show splash screen
+  //   await Future.delayed(const Duration(seconds: 2));
+  //
+  //   if (!mounted) return;
+  //
+  //   _checkAuth();
+  // }
+  // Future<void> _checkAuth() async {
+  //   try {
+  //     AppLogger.info('Checking authentication status');
+  //
+  //     // Use our new auth service which handles SharedPreferences
+  //     final isSignedIn = await _authService.isSignedInFromPrefs();
+  //
+  //     if (!mounted) return;
+  //
+  //     // Navigate based on auth status
+  //     if (isSignedIn) {
+  //       AppLogger.info('User is signed in, navigating to home');
+  //       Navigator.of(context).pushReplacementNamed('/home');
+  //     } else {
+  //       AppLogger.info('User is not signed in, navigating to signin');
+  //       Navigator.of(context).pushReplacementNamed('/signin');
+  //     }
+  //   } catch (e) {
+  //     AppLogger.error('Error checking auth', e);
+  //
+  //     if (mounted) {
+  //       // On error, go to sign in screen
+  //       Navigator.of(context).pushReplacementNamed('/signin');
+  //     }
+  //   }
+  // }
+
+  @override
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -42,10 +85,7 @@ class _SplashScreenState extends State<SplashScreen> {
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [
-              Color(0xFF4CE5B1),
-              Color(0xFF3AC598),
-            ],
+            colors: [Color(0xFF4CE5B1), Color(0xFF3AC598)],
           ),
         ),
         child: Center(
@@ -101,26 +141,12 @@ class _SplashScreenState extends State<SplashScreen> {
                 ],
               ),
               const SizedBox(height: 24),
-
-              // App name
-              const Text(
-                "Driver's App",
-                style: TextStyle(
-                  fontSize: 30,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.white,
-                ),
-              ),
-
-              const SizedBox(height: 5),
+              // const SizedBox(height: 5
 
               // Tagline
               const Text(
                 "Your journey starts here",
-                style: TextStyle(
-                  fontSize: 16,
-                  color: Colors.white70,
-                ),
+                style: TextStyle(fontSize: 16, color: Colors.white70),
               ),
 
               const SizedBox(height: 40),

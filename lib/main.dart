@@ -1,22 +1,20 @@
-import 'package:chalo_kart_driver/utils/app_colors.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:provider/provider.dart';
-import 'package:chalo_kart_driver/screens/splash_screen.dart';
-import 'package:chalo_kart_driver/models/user_ride_request_information.dart';
-import 'package:chalo_kart_driver/screens/car_info_screen.dart';
-import 'package:chalo_kart_driver/screens/main_screen.dart';
-import 'package:chalo_kart_driver/screens/new_trip_screen.dart';
-import 'package:chalo_kart_driver/themeProvider/theme_provider.dart';
-import 'package:chalo_kart_driver/widgets/fare_amount_collection_debug.dart';
-
-import 'infoHandler/app_info.dart';
+import 'package:chalo_kart_user/screens/splash_screen.dart';
+import 'package:chalo_kart_user/infoHandler/app_info.dart';
+import 'package:chalo_kart_user/screens/sign_in_screen.dart';
+import 'package:chalo_kart_user/screens/main_screen.dart';
+import 'package:chalo_kart_user/screens/splash_screen.dart';
+import 'package:chalo_kart_user/themeProvider/theme_provider.dart';
+import 'package:chalo_kart_user/utils/app_colors.dart';
 
 Future<void> main() async {
+  await dotenv.load();
+  runApp(const MyApp());
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
-  runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
@@ -28,7 +26,7 @@ class MyApp extends StatelessWidget {
     return ChangeNotifierProvider(
       create: (context) => AppInfo(),
       child: MaterialApp(
-        title: 'ChaloKart Driver',
+        title: 'ChaloKart User',
         themeMode: ThemeMode.system,
         theme: MyThemes.lightTheme,
         darkTheme: MyThemes.darkTheme,
@@ -56,4 +54,3 @@ class MyApp extends StatelessWidget {
     );
   }
 }
-

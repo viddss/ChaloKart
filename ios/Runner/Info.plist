@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Chalo Kart Driver</string>
+	<string>Chalo Kart User</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -13,7 +13,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>chalo_kart_driver</string>
+	<string>chalo_kart_user</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -47,7 +47,7 @@
 	<true/>
 	<string>NSLocationWhenInUseUsageDescription</string>
     <key>Want to use location services</key>
-   	<string>NSLocationAlwaysAndWhenInUseUsageDescription</string>
-   	<key>Want to use location services</key>
+    <string>NSLocationAlwaysAndWhenInUseUsageDescription</string>
+    <key>Want to use location services</key>
 </dict>
 </plist>

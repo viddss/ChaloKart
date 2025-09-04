@@ -1,9 +1,7 @@
 import 'dart:convert';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:http/http.dart' as http;
-
-import '../global/map_key.dart';
-
+import 'package:chalo_kart_user/global/map_key.dart';
 
 class RequestAssistant{
   static Future<dynamic> receiveRequest(String url) async{

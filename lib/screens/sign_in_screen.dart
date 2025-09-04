@@ -1,4 +1,4 @@
-import 'package:chalo_kart_driver/screens/splash_screen.dart';
+import 'package:chalo_kart_user/screens/splash_screen.dart';
 import 'package:firebase_database/firebase_database.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -40,18 +40,25 @@ class _SignInScreenState extends State<SignInScreen> {
       });
 
       try {
-        await firebaseAuth.signInWithEmailAndPassword(
-            email: _emailController.text.trim(),
-            password: _passwordController.text.trim()
-        ).then((auth) async {
+        await firebaseAuth
+            .signInWithEmailAndPassword(
+          email: _emailController.text.trim(),
+          password: _passwordController.text.trim(),
+        )
+            .then((auth) async {
           // First verify if the user exists in Firebase Auth
           if (auth.user != null) {
             // Set currentUser global variable
             currentUser = auth.user;
 
             // Check if the user exists in the database
-            DatabaseReference userRef = FirebaseDatabase.instance.ref().child("users");
-            userRef.child(firebaseAuth.currentUser!.uid).once().then((value) async {
+            DatabaseReference userRef = FirebaseDatabase.instance
+                .ref()
+                .child("users");
+            userRef
+                .child(firebaseAuth.currentUser!.uid)
+                .once()
+                .then((value) async {
               final snap = value.snapshot;
 
               if (snap.value != null) {
@@ -60,45 +67,65 @@ class _SignInScreenState extends State<SignInScreen> {
                 if (!mounted) return;
 
                 AssistantMethods.readCurrentOnlineUserInfo();
-                await Fluttertoast.showToast(msg: "Successfully Logged In");
-                Navigator.push(context, MaterialPageRoute(builder: (c) => MainScreen()));
+                await Fluttertoast.showToast(
+                  msg: "Successfully Logged In",
+                );
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (c) => MainScreen()),
+                );
               } else {
                 // User exists in Auth but not in database - create basic user data
                 // This prevents "Invalid Credentials" error for auth-only users
                 try {
                   Map<String, dynamic> userMap = {
                     "email": auth.user!.email,
-                    "name": auth.user!.displayName ,
-                    "phone": auth.user!.phoneNumber ?? ""
+                    "name": auth.user!.displayName,
+                    "phone": auth.user!.phoneNumber ?? "",
                   };
 
                   // Create user in the database
                   await userRef.child(auth.user!.uid).set(userMap);
 
                   // Read user info again
-                  await userRef.child(auth.user!.uid).once().then((value) {
-                    userModelCurrentInfo = UserModel.fromSnapshot(value.snapshot);
+                  await userRef.child(auth.user!.uid).once().then((
+                      value,
+                      ) {
+                    userModelCurrentInfo = UserModel.fromSnapshot(
+                      value.snapshot,
+                    );
                   });
 
                   if (!mounted) return;
-                  await Fluttertoast.showToast(msg: "Successfully Logged In");
-                  Navigator.push(context, MaterialPageRoute(builder: (c) => MainScreen()));
+                  await Fluttertoast.showToast(
+                    msg: "Successfully Logged In",
+                  );
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (c) => MainScreen()),
+                  );
                 } catch (e) {
                   debugPrint("Error creating user in database: $e");
-                  await Fluttertoast.showToast(msg: "Error creating user profile");
+                  await Fluttertoast.showToast(
+                    msg: "Error creating user profile",
+                  );
                   firebaseAuth.signOut();
                 }
               }
-            }).catchError((error) {
+            })
+                .catchError((error) {
               debugPrint("Database error: $error");
-              Fluttertoast.showToast(msg: "Database error: Please try again later");
+              Fluttertoast.showToast(
+                msg: "Database error: Please try again later",
+              );
               firebaseAuth.signOut();
             });
           } else {
             await Fluttertoast.showToast(msg: "Authentication failed");
             firebaseAuth.signOut();
           }
-        }).catchError((errorMessage) {
+        })
+            .catchError((errorMessage) {
           Fluttertoast.showToast(msg: "Error Occurred: \n $errorMessage");
         });
       } on FirebaseAuthException catch (e) {
@@ -154,17 +181,14 @@ class _SignInScreenState extends State<SignInScreen> {
 
   void _showError(String message) {
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(message),
-        backgroundColor: Colors.red,
-      ),
+      SnackBar(content: Text(message), backgroundColor: Colors.red),
     );
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.transparent,
+      backgroundColor: Colors.transparent, // Make the background transparent
       body: SafeArea(
         child: SingleChildScrollView(
           child: Padding(
@@ -265,8 +289,8 @@ class _SignInScreenState extends State<SignInScreen> {
                             labelText: 'Email Id*',
                             labelStyle: const TextStyle(
                               fontFamily: 'AlbertSans',
-                              color:  Color.fromARGB(255, 105, 101, 101),
-                              fontWeight: FontWeight.w600,
+                              color: Color.fromARGB(255, 105, 101, 101),
+                              fontWeight: FontWeight.w500,
                               fontSize: 15,
                             ),
                             floatingLabelBehavior: FloatingLabelBehavior.never,
@@ -280,7 +304,9 @@ class _SignInScreenState extends State<SignInScreen> {
                             ),
                             focusedBorder: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(8),
-                              borderSide: const BorderSide(color: AppColors.primaryColor),
+                              borderSide: const BorderSide(
+                                color: AppColors.primaryColor,
+                              ),
                             ),
                           ),
                           validator: (value) {
@@ -304,7 +330,7 @@ class _SignInScreenState extends State<SignInScreen> {
                           decoration: InputDecoration(
                             labelText: 'Password*',
                             labelStyle: const TextStyle(
-                              fontWeight: FontWeight.w600,
+                              fontWeight: FontWeight.w500,
                               fontFamily: 'AlbertSans',
                               color: Color.fromARGB(255, 105, 101, 101),
                               fontSize: 15,
@@ -320,11 +346,15 @@ class _SignInScreenState extends State<SignInScreen> {
                             ),
                             focusedBorder: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(8),
-                              borderSide: const BorderSide(color: AppColors.primaryColor),
+                              borderSide: const BorderSide(
+                                color: AppColors.primaryColor,
+                              ),
                             ),
                             suffixIcon: IconButton(
                               icon: Icon(
-                                _showPassword ? Icons.visibility_off : Icons.visibility,
+                                _showPassword
+                                    ? Icons.visibility_off
+                                    : Icons.visibility,
                                 color: Colors.grey[600],
                               ),
                               onPressed: () {
@@ -352,17 +382,39 @@ class _SignInScreenState extends State<SignInScreen> {
                               Navigator.push(
                                 context,
                                 PageRouteBuilder(
-                                  pageBuilder: (context, animation, secondaryAnimation) => const ForgotPasswordScreen(),
-                                  transitionsBuilder: (context, animation, secondaryAnimation, child) {
+                                  pageBuilder:
+                                      (
+                                      context,
+                                      animation,
+                                      secondaryAnimation,
+                                      ) => const ForgotPasswordScreen(),
+                                  transitionsBuilder: (
+                                      context,
+                                      animation,
+                                      secondaryAnimation,
+                                      child,
+                                      ) {
                                     const begin = Offset(1.0, 0.0);
                                     const end = Offset.zero;
                                     const curve = Curves.easeInOutCubic;
-                                    var tween = Tween(begin: begin, end: end).chain(CurveTween(curve: curve));
-                                    var offsetAnimation = animation.drive(tween);
-                                    return SlideTransition(position: offsetAnimation, child: child);
+                                    var tween = Tween(
+                                      begin: begin,
+                                      end: end,
+                                    ).chain(CurveTween(curve: curve));
+                                    var offsetAnimation = animation.drive(
+                                      tween,
+                                    );
+                                    return SlideTransition(
+                                      position: offsetAnimation,
+                                      child: child,
+                                    );
                                   },
-                                  transitionDuration: const Duration(milliseconds: 400),
-                                  reverseTransitionDuration: const Duration(milliseconds: 400),
+                                  transitionDuration: const Duration(
+                                    milliseconds: 400,
+                                  ),
+                                  reverseTransitionDuration: const Duration(
+                                    milliseconds: 400,
+                                  ),
                                 ),
                               );
                             },
@@ -377,7 +429,12 @@ class _SignInScreenState extends State<SignInScreen> {
                                 fontFamily: 'AlbertSans',
                                 fontWeight: FontWeight.w700,
                                 decoration: TextDecoration.underline,
-                                decorationColor: Color.fromARGB(255, 51, 50, 50),
+                                decorationColor: Color.fromARGB(
+                                  255,
+                                  51,
+                                  50,
+                                  50,
+                                ),
                               ),
                             ),
                           ),
@@ -394,13 +451,17 @@ class _SignInScreenState extends State<SignInScreen> {
                               ),
                               elevation: 0,
                             ),
-                            child: _isLoading
+                            child:
+                            _isLoading
                                 ? const SizedBox(
                               height: 20,
                               width: 20,
                               child: CircularProgressIndicator(
                                 strokeWidth: 2,
-                                valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                                valueColor:
+                                AlwaysStoppedAnimation<Color>(
+                                  Colors.white,
+                                ),
                               ),
                             )
                                 : const Text(
@@ -424,7 +485,7 @@ class _SignInScreenState extends State<SignInScreen> {
                     const Text(
                       'First time here? ',
                       style: TextStyle(
-                        color:  Color.fromARGB(255, 59, 59, 57),
+                        color: Color.fromARGB(255, 59, 59, 57),
                         fontSize: 15,
                         fontFamily: 'AlbertSans',
                         fontWeight: FontWeight.w800,
@@ -435,17 +496,34 @@ class _SignInScreenState extends State<SignInScreen> {
                         Navigator.pushReplacement(
                           context,
                           PageRouteBuilder(
-                            pageBuilder: (context, animation, secondaryAnimation) => const SignUpScreen(),
-                            transitionsBuilder: (context, animation, secondaryAnimation, child) {
+                            pageBuilder:
+                                (context, animation, secondaryAnimation) =>
+                            const SignUpScreen(),
+                            transitionsBuilder: (
+                                context,
+                                animation,
+                                secondaryAnimation,
+                                child,
+                                ) {
                               const begin = Offset(1.0, 0.0);
                               const end = Offset.zero;
                               const curve = Curves.easeInOutCubic;
-                              var tween = Tween(begin: begin, end: end).chain(CurveTween(curve: curve));
+                              var tween = Tween(
+                                begin: begin,
+                                end: end,
+                              ).chain(CurveTween(curve: curve));
                               var offsetAnimation = animation.drive(tween);
-                              return SlideTransition(position: offsetAnimation, child: child);
+                              return SlideTransition(
+                                position: offsetAnimation,
+                                child: child,
+                              );
                             },
-                            transitionDuration: const Duration(milliseconds: 400),
-                            reverseTransitionDuration: const Duration(milliseconds: 400),
+                            transitionDuration: const Duration(
+                              milliseconds: 400,
+                            ),
+                            reverseTransitionDuration: const Duration(
+                              milliseconds: 400,
+                            ),
                           ),
                         );
                       },
@@ -457,7 +535,7 @@ class _SignInScreenState extends State<SignInScreen> {
                       child: const Text(
                         'Create Account',
                         style: TextStyle(
-                          color:  Color.fromARGB(255, 59, 59, 57),
+                          color: Color.fromARGB(255, 59, 59, 57),
                           fontSize: 15,
                           fontFamily: 'AlbertSans',
                           fontWeight: FontWeight.w800,
@@ -475,4 +553,4 @@ class _SignInScreenState extends State<SignInScreen> {
       ),
     );
   }
-} 
+}

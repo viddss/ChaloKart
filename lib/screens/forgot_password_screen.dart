@@ -31,7 +31,9 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     final scaffoldContext = ScaffoldMessenger.of(context);
 
     try {
-      final result = await _authService.requestPasswordReset(_emailController.text);
+      final result = await _authService.requestPasswordReset(
+        _emailController.text,
+      );
 
       if (!mounted) return;
 
@@ -39,22 +41,32 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
         setState(() {
           _resetEmailSent = true;
         });
-        scaffoldContext.showSnackBar(const SnackBar(
-          backgroundColor: Colors.green,
-          content: Text('Password reset email sent successfully. Please check your email.'),
-        ));
+        scaffoldContext.showSnackBar(
+          const SnackBar(
+            backgroundColor: Colors.green,
+            content: Text(
+              'Password reset email sent successfully. Please check your email.',
+            ),
+          ),
+        );
       } else {
-        scaffoldContext.showSnackBar(SnackBar(
-          content: Text(result['message'] ?? 'Failed to send password reset email'),
-          backgroundColor: Colors.red,
-        ));
+        scaffoldContext.showSnackBar(
+          SnackBar(
+            content: Text(
+              result['message'] ?? 'Failed to send password reset email',
+            ),
+            backgroundColor: Colors.red,
+          ),
+        );
       }
     } catch (e) {
       if (!mounted) return;
-      scaffoldContext.showSnackBar(SnackBar(
-        content: Text('Error sending reset email: $e'),
-        backgroundColor: Colors.red,
-      ));
+      scaffoldContext.showSnackBar(
+        SnackBar(
+          content: Text('Error sending reset email: $e'),
+          backgroundColor: Colors.red,
+        ),
+      );
     } finally {
       if (mounted) {
         setState(() => _isLoading = false);
@@ -65,25 +77,27 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.transparent,
+      backgroundColor: Colors.white,
       body: SafeArea(
         child: SingleChildScrollView(
           child: Container(
+            width: double.infinity,
+
             decoration: const BoxDecoration(
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
-                stops: [0, 0.37, 0.37, 1],
+                stops: [0, 0.37, 0.37, 4],
                 colors: [
                   AppColors.primaryColor,
                   AppColors.primaryColor,
                   Color(0xFFF8F8F8),
-                  Color(0xFFF8F8F8)
+                  Color(0xFFF8F8F8),
                 ],
               ),
             ),
             child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 24),
+              padding: const EdgeInsets.only(bottom: 24, top: 24),
               child: Container(
                 width: double.infinity,
                 margin: const EdgeInsets.symmetric(horizontal: 24),
@@ -110,7 +124,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                           'Forgot Password',
                           style: TextStyle(
                             fontSize: 36,
-                            fontWeight: FontWeight.w300,
+                            fontWeight: FontWeight.bold,
                             color: Colors.black,
                             fontFamily: 'AlbertSans',
                           ),
@@ -154,7 +168,9 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                             ),
                             focusedBorder: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(8),
-                              borderSide: const BorderSide(color: AppColors.primaryColor),
+                              borderSide: const BorderSide(
+                                color: AppColors.primaryColor,
+                              ),
                             ),
                           ),
                           keyboardType: TextInputType.emailAddress,
@@ -175,31 +191,36 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                             width: double.infinity,
                             height: 50,
                             child: ElevatedButton(
-                              onPressed: _isLoading ? null : _handleSendResetEmail,
+                              onPressed:
+                                  _isLoading ? null : _handleSendResetEmail,
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: AppColors.primaryColor,
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(8),
                                 ),
                               ),
-                              child: _isLoading
-                                  ? const SizedBox(
-                                      height: 20,
-                                      width: 20,
-                                      child: CircularProgressIndicator(
-                                        strokeWidth: 2,
-                                        valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                              child:
+                                  _isLoading
+                                      ? const SizedBox(
+                                        height: 20,
+                                        width: 20,
+                                        child: CircularProgressIndicator(
+                                          strokeWidth: 2,
+                                          valueColor:
+                                              AlwaysStoppedAnimation<Color>(
+                                                Colors.white,
+                                              ),
+                                        ),
+                                      )
+                                      : const Text(
+                                        'Send Reset Link',
+                                        style: TextStyle(
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.w600,
+                                          color: Colors.white,
+                                          fontFamily: 'AlbertSans',
+                                        ),
                                       ),
-                                    )
-                                  : const Text(
-                                      'Send Reset Link',
-                                      style: TextStyle(
-                                        fontSize: 16,
-                                        fontWeight: FontWeight.w600,
-                                        color: Colors.white,
-                                        fontFamily: 'AlbertSans',
-                                      ),
-                                    ),
                             ),
                           ),
                         ),
@@ -210,53 +231,81 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                             width: double.infinity,
                             height: 50,
                             child: ElevatedButton(
-                              onPressed: _isLoading ? null : _handleSendResetEmail,
+                              onPressed:
+                                  _isLoading ? null : _handleSendResetEmail,
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: AppColors.primaryColor,
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(8),
                                 ),
                               ),
-                              child: _isLoading
-                                  ? const SizedBox(
-                                      height: 20,
-                                      width: 20,
-                                      child: CircularProgressIndicator(
-                                        strokeWidth: 2,
-                                        valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                              child:
+                                  _isLoading
+                                      ? const SizedBox(
+                                        height: 20,
+                                        width: 20,
+                                        child: CircularProgressIndicator(
+                                          strokeWidth: 2,
+                                          valueColor:
+                                              AlwaysStoppedAnimation<Color>(
+                                                Colors.white,
+                                              ),
+                                        ),
+                                      )
+                                      : const Text(
+                                        'Resend Reset Link',
+                                        style: TextStyle(
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.w600,
+                                          color: Colors.white,
+                                          fontFamily: 'AlbertSans',
+                                        ),
                                       ),
-                                    )
-                                  : const Text(
-                                      'Resend Reset Link',
-                                      style: TextStyle(
-                                        fontSize: 16,
-                                        fontWeight: FontWeight.w600,
-                                        color: Colors.white,
-                                        fontFamily: 'AlbertSans',
-                                      ),
-                                    ),
                             ),
                           ),
                         ),
                       const SizedBox(height: 16),
                       Center(
                         child: TextButton(
-                          onPressed: () => Navigator.pushReplacement(
-                            context,
-                            PageRouteBuilder(
-                              pageBuilder: (context, animation, secondaryAnimation) => const SignInScreen(),
-                              transitionsBuilder: (context, animation, secondaryAnimation, child) {
-                                const begin = Offset(-1.0, 0.0);
-                                const end = Offset.zero;
-                                const curve = Curves.easeInOutCubic;
-                                var tween = Tween(begin: begin, end: end).chain(CurveTween(curve: curve));
-                                var offsetAnimation = animation.drive(tween);
-                                return SlideTransition(position: offsetAnimation, child: child);
-                              },
-                              transitionDuration: const Duration(milliseconds: 400),
-                              reverseTransitionDuration: const Duration(milliseconds: 400),
-                            ),
-                          ),
+                          onPressed:
+                              () => Navigator.pushReplacement(
+                                context,
+                                PageRouteBuilder(
+                                  pageBuilder:
+                                      (
+                                        context,
+                                        animation,
+                                        secondaryAnimation,
+                                      ) => const SignInScreen(),
+                                  transitionsBuilder: (
+                                    context,
+                                    animation,
+                                    secondaryAnimation,
+                                    child,
+                                  ) {
+                                    const begin = Offset(-1.0, 0.0);
+                                    const end = Offset.zero;
+                                    const curve = Curves.easeInOutCubic;
+                                    var tween = Tween(
+                                      begin: begin,
+                                      end: end,
+                                    ).chain(CurveTween(curve: curve));
+                                    var offsetAnimation = animation.drive(
+                                      tween,
+                                    );
+                                    return SlideTransition(
+                                      position: offsetAnimation,
+                                      child: child,
+                                    );
+                                  },
+                                  transitionDuration: const Duration(
+                                    milliseconds: 400,
+                                  ),
+                                  reverseTransitionDuration: const Duration(
+                                    milliseconds: 400,
+                                  ),
+                                ),
+                              ),
                           child: const Text(
                             'Back to Sign In',
                             style: TextStyle(
@@ -276,4 +325,4 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
       ),
     );
   }
-} 
+}
